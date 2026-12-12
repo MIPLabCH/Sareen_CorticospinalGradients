@@ -1,0 +1,33 @@
+# Operating-system metadata
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# Python bytecode and notebook checkpoints
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Local Python environments
+.venv/
+venv/
+
+# Local editor settings
+.vscode/
+.idea/
+
+# Temporary/editor files
+*~
+*.swp
+*.swo
+
+# Local logs and regenerable download caches
+*.log
+nilearn_cache/
+nilearn_data/
+
+# Intentionally do not blanket-ignore CSV, NPY, NPZ, NIfTI, or XLSX files.
+# Required inputs and selected release outputs may use these extensions.
+# _output/ remains trackable; choose release outputs explicitly.
+# Keep environment.yml and shared cluster-assignment files trackable.
