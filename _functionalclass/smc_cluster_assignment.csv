@@ -1,0 +1,63 @@
+cluster_smc,RoI,func_label,coarse_class,cluster_name
+0,7Networks_LH_SomMot_18,A4ll (LL),LL,LL/TRU
+0,7Networks_LH_SomMot_23,A1/2/3ll (LL),LL,LL/TRU
+0,7Networks_LH_SomMot_24,A4ll (LL),LL,LL/TRU
+0,7Networks_LH_SomMot_25,A4ll (LL),LL,LL/TRU
+0,7Networks_LH_SomMot_30,A4ul (UL),UL,LL/TRU
+0,7Networks_LH_SomMot_31,A4ul (UL),UL,LL/TRU
+0,7Networks_LH_SomMot_32,A1/2/3ll (LL),LL,LL/TRU
+0,7Networks_LH_SomMot_33,A4ll (LL),LL,LL/TRU
+0,7Networks_LH_SomMot_34,A4t (TRU),TRU,LL/TRU
+0,7Networks_LH_SomMot_35,A1/2/3tru (TRU),TRU,LL/TRU
+0,7Networks_LH_SomMot_36,A1/2/3tru (TRU),TRU,LL/TRU
+0,7Networks_LH_SomMot_37,A4t (TRU),TRU,LL/TRU
+0,7Networks_RH_SomMot_20,A1/2/3ll (LL),LL,LL/TRU
+0,7Networks_RH_SomMot_24,A4ll (LL),LL,LL/TRU
+0,7Networks_RH_SomMot_30,A4ll (LL),LL,LL/TRU
+0,7Networks_RH_SomMot_32,A1/2/3ll (LL),LL,LL/TRU
+0,7Networks_RH_SomMot_33,A4t (TRU),TRU,LL/TRU
+0,7Networks_RH_SomMot_34,A4ul (UL),UL,LL/TRU
+0,7Networks_RH_SomMot_35,A1/2/3tru (TRU),TRU,LL/TRU
+0,7Networks_RH_SomMot_36,A4ul (UL),UL,LL/TRU
+0,7Networks_RH_SomMot_37,A1/2/3tru,TRU,LL/TRU
+0,7Networks_RH_SomMot_38,A4ll (LL),LL,LL/TRU
+0,7Networks_RH_SomMot_39,A4t (TRU),TRU,LL/TRU
+0,7Networks_RH_SomMot_40,A1/2/3tru (TRU),TRU,LL/TRU
+1,7Networks_LH_SomMot_20,A1/2/3ulhf (UL/H/F),UL,UL
+1,7Networks_LH_SomMot_21,A2l + A1/2/3ulhf (UL/H/F),UL,UL
+1,7Networks_LH_SomMot_22,A4ul (UL),UL,UL
+1,7Networks_LH_SomMot_26,A4hf (H/F),FA,UL
+1,7Networks_LH_SomMot_27,A1/2/3tru,TRU,UL
+1,7Networks_LH_SomMot_28,A4ul (UL),UL,UL
+1,7Networks_LH_SomMot_29,A2l + A1/2/3tru (TRU),TRU,UL
+1,7Networks_RH_SomMot_22,A4ul (UL),UL,UL
+1,7Networks_RH_SomMot_23,A2r + A1/2/3ulhf (UL/H/F),UL,UL
+1,7Networks_RH_SomMot_25,A4ul (UL),UL,UL
+1,7Networks_RH_SomMot_26,A4ul (UL),UL,UL
+1,7Networks_RH_SomMot_27,A2r + A1/2/3tru (TRU),TRU,UL
+1,7Networks_RH_SomMot_28,A4ul (UL),UL,UL
+1,7Networks_RH_SomMot_29,A1/2/3ulhf (UL/H/F),UL,UL
+1,7Networks_RH_SomMot_31,A1/2/3tru,TRU,UL
+2,7Networks_LH_SomMot_12,A1/2/3ulhf (UL/H/F),UL,UL/H/F
+2,7Networks_LH_SomMot_13,A1/2/3ulhf (UL/H/F),UL,UL/H/F
+2,7Networks_LH_SomMot_14,A1/2/3ulhf (UL/H/F),UL,UL/H/F
+2,7Networks_LH_SomMot_15,A1/2/3ulhf (UL/H/F),UL,UL/H/F
+2,7Networks_LH_SomMot_16,A4hf (H/F),FA,UL/H/F
+2,7Networks_LH_SomMot_17,A1/2/3ulhf (UL/H/F),UL,UL/H/F
+2,7Networks_LH_SomMot_19,A4hf (H/F),FA,UL/H/F
+2,7Networks_RH_SomMot_15,A4hf (H/F),FA,UL/H/F
+2,7Networks_RH_SomMot_16,A4hf (H/F),FA,UL/H/F
+2,7Networks_RH_SomMot_17,A2r + A1/2/3tonIa (tongue/lar),FA,UL/H/F
+2,7Networks_RH_SomMot_18,A4hf (H/F),FA,UL/H/F
+2,7Networks_RH_SomMot_19,A2r + A1/2/3ulhf (UL/H/F),UL,UL/H/F
+2,7Networks_RH_SomMot_21,A1/2/3ulhf (UL/H/F),UL,UL/H/F
+3,7Networks_LH_SomMot_10,A1/2/3tonIa (tongue/lar),FA,FA
+3,7Networks_LH_SomMot_11,A1/2/3tonIa (tongue/lar),FA,FA
+3,7Networks_LH_SomMot_8,A1/2/3tonIa (tongue/lar),FA,FA
+3,7Networks_LH_SomMot_9,A4tl (tongue/lar),FA,FA
+3,7Networks_RH_SomMot_10,A4hf (H/F),FA,FA
+3,7Networks_RH_SomMot_11,A1/2/3tonIa (tongue/lar),FA,FA
+3,7Networks_RH_SomMot_12,A4tl (tongue/lar),FA,FA
+3,7Networks_RH_SomMot_13,A4hf (H/F),FA,FA
+3,7Networks_RH_SomMot_14,A1/2/3tonIa (tongue/lar),FA,FA
+3,7Networks_RH_SomMot_9,A1/2/3tonIa (tongue/lar),FA,FA

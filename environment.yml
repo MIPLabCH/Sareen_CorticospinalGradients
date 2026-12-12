@@ -1,0 +1,30 @@
+name: corticospinal-gradients
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.13.0
+  - pip
+  - pip:
+      # Numerical analysis and gradient fitting
+      - numpy==2.1.2
+      - scipy==1.14.1
+      - pandas==3.0.5
+      - scikit-learn==1.5.2
+      - brainspace==0.1.22
+
+      # Neuroimaging resources and image operations
+      - nibabel==5.4.2
+      - nilearn==0.10.4
+
+      # Plotting
+      - matplotlib==3.10.9
+      - seaborn==0.13.2
+      - plotnine==0.14.5
+      - mizani==0.13.1
+
+      # Notebook execution
+      - ipykernel==6.29.5
+      - jupyterlab==4.2.5
+      - nbconvert==7.16.4

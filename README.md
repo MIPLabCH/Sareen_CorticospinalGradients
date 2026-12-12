@@ -1,113 +1,202 @@
 # Functional Gradients of the Neuraxis: Reorganization from Cortex to Spinal Cord
 
-## Corticospinal Gradients – Code Overview
+Code and resources for the cortical and spinal functional-gradient analyses associated with this study.
 
-This repository contains the code, configuration files, and preprocessed inputs required to reproduce the analysis and results from the article "Functional Gradients of the Neuraxis: Reorganization from Cortex to Spinal Cord".
+The figure notebooks load released participant-level functional connectivity (FC) matrices, compute gradients and statistical summaries, and generate main and supplementary outputs. Reproducing these analyses does not require repeating MRI preprocessing or timecourse extraction.
 
-## 📑 Related paper:
-Ekansh Sareen, Nivedya Nambiar, Boris Bernhardt, and Dimitri Van De Ville; "Functional Gradients of the Neuraxis: Reorganization from Cortex to Spinal Cord", 22 July 2026, PREPRINT (Version 1) available at Research Square [https://doi.org/10.21203/rs.3.rs-10155262/v1]
+## Reproduction scope and supplied data
 
-## 💾 Data
+The repository includes three FC collections, each containing matrices for 19 participants:
 
-To support reproducibility of the analyses and figures reported in this article, this repository includes preprocessed subject-level functional connectivity (FC) matrices used by the analysis code:
-`_fcmatrices/` : Subject-level FC matrices for the full corticospinal ROI set; `_fcmatrices_33sp/` : Subject-level FC matrices for the somatomotor cortical parcels and 33 spinal cord ROIs; `_fcmatrices_8sp/` : Subject-level FC matrices for the somatomotor cortical parcels and 8 spinal cord ROIs. 
+| Directory | Contents |
+| --- | --- |
+| `_fcmatrices/` | Participant-level FC matrices for the full corticospinal ROI collection used by the cortical analyses. |
+| `_fcmatrices_8sp/` | Participant-level FC matrices containing sensorimotor cortical parcels and the eight-ROI-per-level spinal representation. |
+| `_fcmatrices_33sp/` | Participant-level FC matrices containing sensorimotor cortical parcels and the 33-ROI-per-level spinal representation. |
 
-Each CSV file contains one participant-level ROI-by-ROI FC matrix. ROI labels are stored in both the row index and column headers, and matrices within a directory share an identical ROI ordering. The analysis notebooks load these matrices directly, compute group-average FC matrices, derive functional gradients, and generate the corresponding figures.
+The spinal representations cover C3–C8. The primary level-specific spinal gradient analyses use C6; the Figure 5 supplementary cross-level analysis evaluates C3–C8 separately. Eight or 33 spinal ROIs therefore refers to the number per level, not the total number across the six levels.
 
-The raw MRI data and the full set of participant-level preprocessing derivatives are part of an ongoing data collection and are not currently publicly available. Once data acquisition, anonymisation, and curation are complete, the full anonymised dataset and relevant preprocessing derivatives will be deposited on the Open Science Framework (OSF) under an open licence.
+Each CSV stores ROI labels in both its row index and column headers. Participant identities are encoded in filenames. The figure notebooks use these matrices as analysis inputs; the three collections should not be treated as interchangeable.
 
-The shared FC matrices are intended to enable reproduction of the analyses reported in this article. They are not intended for participant-level inference, re-identification attempts, or reuse beyond the scope permitted by the repository licence. For additional materials or questions regarding data access, please contact the corresponding author.
+### Preprocessing, nuisance regression, and FC estimation
 
-## Required toolboxes
-- Spinal Cord Toolbox (SCT, version 7.1.0; De Leener et al., 2017)
-- Oxford Center for fMRI of the Software Library (FSL, version 6.0)
-- Nilearn toolbox (version 0.9.1)
-- plotnine 0.15.8
+FC matrices were generated from preprocessed, unsmoothed brain and spinal cord images using MNI152 and PAM50 reference resources. Preprocessing and denoising scripts are provided in `_brsc_prpc/`; analysis masks, templates, and custom spinal parcel definitions are in `_templates/`.
+
+Structure-specific nuisance regression included six brain motion parameters, one combined SCT-derived x/y spinal motion regressor, and 32 FSL PNM physiological regressors for each structure, with an additional CSF regressor for the spinal cord. Physiological regressors used the original acquisition slice timings. No white-matter signal regression, motion derivatives, spike regressors, or volume censoring was applied.
+
+Parcel-wise mean timecourses were extracted and standardized using Nilearn. For the eight-ROI spinal representation, constituent timecourses were combined by equal-weight averaging according to `_templates/atlas_custom/merge_ascending_descending.json` before FC estimation. FC was estimated using `ConnectivityMeasure(kind="correlation", standardize=True)` with the default Ledoit–Wolf covariance estimator, yielding shrinkage-regularized correlation matrices.
+
+The three participant-level FC collections are provided in `_fcmatrices/`, `_fcmatrices_8sp/`, and `_fcmatrices_33sp/`. The figure notebooks load these matrices directly; preprocessing and timecourse extraction do not need to be repeated.
 
 ## Repository structure
 
-### `brsc_prpc/`
-Preprocessing utilities for brain and spinal cord fMRI.
+```text
+.
+├── README.md
+├── LICENSE
+├── environment.yml
+├── .gitignore
+├── _brsc_prpc/
+│   ├── brain/                 # Brain preprocessing script and configuration
+│   ├── spine/                 # Spinal preprocessing script and configuration
+│   ├── denoise/               # Denoising script and configurations
+│   ├── _templates/            # Preprocessing shell template
+│   ├── _fsftemplates/         # FSL FEAT templates
+│   └── _atlas/                # Preprocessing masks/templates
+├── _distance/
+│   ├── somatomotor_L_trajectory_table_al_start18_noTL.csv
+│   └── somatomotor_R_trajectory_table_al_start20_noTL.csv
+├── _templates/
+│   ├── atlas_custom/
+│   │   ├── atlas.nii.gz
+│   │   ├── info_label.txt
+│   │   └── merge_ascending_descending.json
+│   ├── MNI152_T1_2mm_brain_mask.nii
+│   ├── PAM50_cord.nii.gz
+│   └── PAM50_t2.nii.gz
+├── _functionalclass/
+│   ├── _reqs/                 # Brainnetome/Schaefer atlases and mapping resources
+│   ├── schaeffer_to_brainnetome.ipynb
+│   ├── _out/                  # Functional-mapping outputs, when generated
+│   └── smc_cluster_assignment.csv  # Generated by Figure_1.ipynb
+├── _fcmatrices/               # 19 participant FC matrices
+├── _fcmatrices_8sp/           # 19 participant FC matrices
+├── _fcmatrices_33sp/          # 19 participant FC matrices
+├── _notebook_Fig_1_to_5/
+│   ├── Figure_1.ipynb
+│   ├── Figure_2.ipynb
+│   ├── Figure_3.ipynb
+│   ├── Figure41.ipynb
+│   ├── Figure42.ipynb
+│   ├── Figure_5.ipynb
+│   ├── utils.py
+│   └── config-results.json
+└── _output/                  # Created/populated during execution
+    ├── _figure1/
+    ├── _figure2/
+    ├── _figure3/
+    ├── _figure4/
+    ├── _figure5/
+    ├── _supplementary/
+    └── _npy/
+```
 
-- `spine/`
-  - `pipeline_spine.py`: spinal cord preprocessing (slice_timing, cropping image, motion correction, segmentation, registration, smoothing).
-  - `config_spine.json`: configuration for spine preprocessing options.
-- `brain/`
-  - `pipeline_brain.py`: cortical preprocessing (slice timing correction, cropping image, motion correction, segmentation, registration, smoothing)
-  - `config_brain.json`: configuration for cortical preprocessing.
- - `denoise/`
-  - `pipeline_denoising.py`: fMRI denoising pipeline for brain and spine -- nuisance regression with motion regressors and framewise displacement, physiological denoising (heart rate, respiration, csf signal).
-  - `config_denoise.json`: configuration for brain-specific denoising.
-  - `config_denoise_spine.json`: configuration for spine‑specific denoising. 
-- `templates/`
-  - `rest_template.sh`: shell template for resting‑state preprocessing jobs (e.g., FEAT runs on a cluster).
-- `fsftemplates/`
-  - `template_rest.fsf`: FSL FEAT template for resting‑state preprocessing.
-  - `template_noiseregression.fsf`: FSL FEAT template for noise regression.
-- `atlas/`
-  - `MNI152_T1_2mm_brain_mask.nii`: standard 2 mm MNI brain mask.
-  - `PAM50_cord.nii.gz`: PAM50 spinal cord template. (De Leener, B., 2018)
-  - `PAM50_t2.nii.gz`: PAM50 T2‑weighted spinal cord template.  (De Leener, B., 2018)
+Generated files and empty output directories need not be present in a clean clone. Notebook cells create the relevant output directories. All paths and filenames are case-sensitive where required by the operating system.
 
+## Figure notebooks and execution order
 
-### `distance/`
-Somatomotor trajectory tables used to define distances along the cortical (SMC) strip.
+| Notebook | Main purpose and dependencies |
+| --- | --- |
+| `Figure_1.ipynb` | Cortical-only reference gradients, clustering, anatomical/functional characterization, and export of the shared cluster-assignment CSV. Run first. |
+| `Figure_2.ipynb` | Cortical gradients with spinal connectivity added, comparisons with the cortical-only reference, and supplementary controls. Uses the Figure 1 assignment export. |
+| `Figure_3.ipynb` | Relationships between cortical gradients and sensorimotor trajectory distance, with associated statistical and null-model analyses. Uses the Figure 1 assignment export. |
+| `Figure41.ipynb` | 33-ROI-per-level intrinsic spinal analysis. Its comparison sections require full-sample arrays and metadata from both Figure 4 notebooks. |
+| `Figure42.ipynb` | Eight-ROI-per-level intrinsic spinal analysis and export of the arrays and metadata required by the Figure 4 comparisons. |
+| `Figure_5.ipynb` | Eight-ROI C6 spinal-only versus cortical-augmented embeddings, between-participant ROI dispersion, and supplementary sensitivity/stability analyses. |
 
-- `somatomotor_L_trajectory_table_al_start18_noTL.csv`: left‑hemisphere SMC trajectory (ROI labels + cumulative distance).
-- `somatomotor_R_trajectory_table_al_start20_noTL.csv`: right‑hemisphere SMC trajectory (ROI labels + cumulative distance).
+Run the notebooks in the order below. Intermediate .npy files are not distributed. They are generated automatically in _output/_npy/ when the notebooks are run, and later notebooks load them as inputs.
 
-### `templates/`
-Atlas and mask templates used downstream in the analysis.
+Recommended sequence:
 
-- `atlas_custom/`
-  - `atlas.nii.gz`: custom spinal cord atlas for FC/gradient analyses.
-  - `info_label.txt`: label definitions for the custom atlas.
-  - `merge_ascending_descending.json`: merged labels for ascending vs descending white matter tracts.
-- `MNI152_T1_2mm_brain_mask.nii`: standard MNI brain mask (copy used by analysis scripts).
-- `PAM50_cord.nii.gz`: PAM50 spinal cord mask (copy used by analysis scripts).
-- `PAM50_t2.nii.gz`: PAM50 T2 template (copy used by analysis scripts).
+1. Run `Figure_1.ipynb`, then `Figure_2.ipynb` and `Figure_3.ipynb`.
+2. Run `Figure42.ipynb` to generate the eight-ROI exports.
+3. Run `Figure41.ipynb` from the beginning, after `Figure42.ipynb` has completed. It loads the eight-ROI arrays from `_output/_npy/` and generates the 33-ROI arrays before its comparative metric sections run.
+4. Run `Figure_5.ipynb`, including its supplementary sections in their displayed order.
 
-### `functionalclass/`
-Mapping Schaefer somatomotor parcels to Brainnetome‑derived functional classes.
+The separate functional-class mapping notebook documents atlas correspondence. It is not a substitute for running Figure 1, which exports the shared analysis cluster assignments.
 
-- `reqs/`
-  - `BNA_subregions.xlsx`: Brainnetome subregion metadata.
-  - `BNA-maxprob-thr0-2mm.nii.gz`: Brainnetome atlas (max‑probability, 2 mm).
-  - `Schaefer2018_400Parcels_7Networks_order_FSLMNI152_2mm.nii.gz`: Schaefer 400‑parcel, 7‑network atlas in MNI152 2 mm.
-  - `Schaefer2018_400Parcels_7Networks_order.txt`: Schaefer label list.
-  - `Schaefer_SMC_parcellation.csv`: somatomotor strip parcellation and functional class mapping.
-- `schaeffer_to_brainnetome.ipynb`: notebook to derive Schaefer–Brainnetome correspondences and somatotopic class assignments.
-- `out/`: output directory for functional class mapping products (e.g., CSVs, intermediate tables).
+### Figure 4 comparison inputs
 
-### `output/`
-Workspace for intermediate and final analysis outputs (e.g., FC matrices, gradients, clustering results). Figure notebooks write their results here.
+The two Figure 4 notebooks generate the following files in `_output/_npy/` (not included in the repository):
 
-### `notebook_Fig_1_to_5/`
-Figure‑specific notebooks and shared utilities.
+```text
+C6_spinal_gradients_8ROIs_unclipped.npy
+C6_8ROIs_roi_order.npy
+C6_8ROIs_subject_ids_unclipped.npy
+C6_spinal_gradients_33ROIs_unclipped.npy
+C6_33ROIs_roi_order.npy
+C6_33ROIs_subject_ids_unclipped.npy
+```
 
-- `Figure_1_clean.ipynb`: reproduces all subpanels of Figure 1 (cortical FC, cortical gradients, explained variance, clustering, enrichment, gradient distribution boxplots).
-- `Figure_2_clean.ipynb`: reproduces Figure 2 panels (corticospinal FC, corticospinal gradients on cortex, explained variance, gradient scatter plots, functional clustering on gradient space, reorganization comparison between cortical and corticospinal gradient on cortex with dispersion metric for each functional class).
-- `Figure_3_clean.ipynb`: reproduces Figure 3 panels (CCA between gradients and SMC trajectory distance, null distributions, regression diagnostics).
-- `Figure_41_clean.ipynb`, `Figure_42_clean.ipynb`: notebooks for Figure 4 panels for intrinsic spinal FC of 2 paracellation: 8-ROI and 33-roi (spinal FC, explained variance, spinal gradients (single-subject and group-level), gradient scatter plots, quatified intrinsic organization with Fisher's J and GM comapctenss scores).
-- `Figure_5_clean.ipynb`: reproduces Figure 5 panels (corticospinal FC, explained variance, corticospinal gradients on spine, gradient scatter plots, reorganization comparison between spinal and corticospinal gradient on spine with dispersion metric).
-- `utils.py`: shared helper functions (config, FC computation, gradient fitting, clustering, visualization utilities).
-- `config-results.json`: central configuration for figure notebooks (paths, plotting options, analysis parameters).
+The normalized GM-dispersion and GM–WM Fisher's J comparisons require all six files. They use unclipped participant coordinates and check participant identities/order and ROI metadata before paired comparisons. Do not replace full-sample exports with single-participant arrays.
 
-### `FC`
-- `_fcmatrices/`: Subject-level FC matrices for the full corticospinal ROI set.
-- `_fcmatrices_33sp/`: Subject-level FC matrices for the somatomotor cortical parcels and 33 spinal cord ROIs.
-- `_fcmatrices_8sp/`: Subject-level FC matrices for the somatomotor cortical parcels and 8 spinal cord ROIs.
+## Configuration and output conventions
 
-## Usage overview
+`_notebook_Fig_1_to_5/config-results.json` specifies input and output paths. Its relative paths assume that the working directory is `_notebook_Fig_1_to_5/`, not the repository root. Preserve the supplied folder structure when testing a local copy.
 
-1. **Resting-state corticospinal fMRI preprocessing (optional if raw data available)**  
-   Use the scripts in `brsc_prpc/brain/`, `brsc_prpc/spine/`, and `brsc_prpc/denoise/` together with the FSL templates and atlas files to preprocess raw fMRI data (if available) and extract parcel‑wise timecourses needed for FC computation. The FC matrices computed from the preprocessed and paracellated fMRI data are stored in `_fcmatrices/`,  `_fcmatrices_33sp/`, and `_fcmatrices_8sp/`.
+- Main figure outputs: `_output/_figureN/`, using `figN_...` filenames and panel identifiers where applicable.
+- Supplementary figures and generated CSV tables: `_output/_supplementary/`, using `figN_si_...` for supplementary figures.
+- Intermediate NumPy arrays: `_output/_npy/`.
+- Shared cluster assignments: `_functionalclass/smc_cluster_assignment.csv`, configured through `save_func_labels`.
 
-2. **Functional class mapping**  
-   Use `functionalclass/schaeffer_to_brainnetome.ipynb` and the resources in `functionalclass/reqs/` to derive somatotopic classes for the Schaefer somatomotor strip.
+Shared resources such as the assignment CSV are intentionally stored outside the general supplementary output directory because later notebooks load them as inputs.
 
-3. **Gradients, FC, and figures**  
-   Run the notebooks in `notebook_Fig_1_to_5/` to compute FC matrices, gradients, clustering, CCA, and statistical tests, and to regenerate Figures 1–5 from the manuscript.
+### Anatomical visualization
 
-4. **Precomputed inputs**  
-   The `_fcmatrices/`, `_fcmatrices_33sp/`, `_fcmatrices_8sp/`, `distance/`, and `templates/` folders provide all required inputs so that the figure notebooks can be executed without rerunning the full preprocessing pipeline.
+Custom cortical/spinal anatomical rendering is performed externally and is not included in the released figure notebooks. Coordinate exports and ROI identities support external visualization. The notebooks retain the numerical analyses and their included plots; reproducing the bespoke anatomical rendering requires a separate visualization workflow.
+
+## Validation and limitations
+
+The maintainer reports a successful complete local execution.
+
+This does not establish cross-platform reproducibility or independently verify preprocessing provenance. Numerical comparisons should account for solver/platform differences and gradient sign/orientation conventions rather than require byte-identical image files.
+
+FSL and Spinal Cord Toolbox relate to the preprocessing workflow and are not installation prerequisites for running the released FC-based figure notebooks. The separate atlas-mapping notebook and preprocessing scripts are outside the figure-environment validation unless explicitly tested.
+
+## Installation and running the notebooks
+
+### 1. Obtain the repository
+
+Download the repository or clone it with Git. Keep the supplied input directories alongside `_notebook_Fig_1_to_5/`. Open a local terminal in the repository root.
+
+### 2. Create the project environment
+
+Install Conda if it is not already available, then run:
+
+```bash
+conda env create --file environment.yml
+conda activate corticospinal-gradients
+python -m pip check
+```
+
+`environment.yml` defines the project environment; reviewers do not need a copy of the author's general-purpose server environment. Supporting dependencies are installed automatically. Creation of the environment requires access to the configured package repositories.
+
+### 3. Register the Jupyter kernel
+
+Run this command from the activated environment:
+
+```bash
+python -m ipykernel install --user --name corticospinal-gradients --display-name "Python (Corticospinal Gradients)"
+```
+
+### 4. Launch JupyterLab from the notebook directory
+
+```bash
+cd _notebook_Fig_1_to_5
+jupyter lab
+```
+
+Select `Python (Corticospinal Gradients)` as the notebook kernel. In VS Code, open the local release folder and select the same environment/kernel; ensure the notebook working directory is `_notebook_Fig_1_to_5/`.
+
+### 5. Verify the local setup
+
+Run the following in a notebook before the analysis if paths or imports are uncertain:
+
+```python
+import sys
+from pathlib import Path
+import utils
+
+print("Python:", sys.executable)
+print("Working directory:", Path.cwd())
+print("Utilities:", Path(utils.__file__).resolve())
+print("Config exists:", Path("config-results.json").is_file())
+```
+
+The interpreter must belong to the project environment, `utils.py` must resolve to this repository's utility file, and the configuration check must return `True`.
+
+### 6. Execute from fresh kernels
+
+Follow the execution order above, using **Restart Kernel and Run All** for each notebook. Check generated files rather than relying on previously saved cell outputs. Some retained atlas-fetching calls may require internet access on first use; bundled atlas resources do not by themselves redirect such calls.
+
+If execution fails, retain the complete first traceback and note the notebook, cell, operating system, and environment used. Avoid changing multiple package versions or analysis settings at once while diagnosing the error.
